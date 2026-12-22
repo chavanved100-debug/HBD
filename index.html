@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <audio id="bg-music" src="assets/happy-birthday.wav" loop preload="auto" playsinline></audio>
+
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <div class="decorations" aria-hidden="true">
@@ -103,6 +105,8 @@
       </div>
     </section>
   </main>
+
+  <button id="music-btn" class="music-btn" type="button" aria-label="Music OFF">🔇 Music OFF</button>
 
   <script src="script.js"></script>
 </body>

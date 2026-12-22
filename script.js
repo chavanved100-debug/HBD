@@ -381,4 +381,67 @@ againBtn.addEventListener('click', () => {
   showScreen('question');
 });
 
+const bgMusic = document.getElementById('bg-music');
+const musicBtn = document.getElementById('music-btn');
+
+bgMusic.volume = 0.35;
+let musicOn = false;
+
+function syncMusicButton() {
+  const playing = musicOn && !bgMusic.paused;
+  musicBtn.textContent = playing ? '🎵 Music ON' : '🔇 Music OFF';
+  musicBtn.setAttribute('aria-label', playing ? 'Music ON' : 'Music OFF');
+  musicBtn.classList.toggle('is-on', playing);
+}
+
+function playMusic() {
+  const attempt = bgMusic.play();
+  if (attempt && typeof attempt.then === 'function') {
+    attempt.then(() => {
+      musicOn = true;
+      removeAutoStart();
+      syncMusicButton();
+    }).catch(() => {
+      musicOn = false;
+      syncMusicButton();
+    });
+  } else {
+    musicOn = !bgMusic.paused;
+    if (musicOn) removeAutoStart();
+    syncMusicButton();
+  }
+}
+
+function pauseMusic() {
+  bgMusic.pause();
+  musicOn = false;
+  syncMusicButton();
+}
+
+function removeAutoStart() {
+  document.removeEventListener('pointerdown', handleFirstInteraction, true);
+  document.removeEventListener('touchstart', handleFirstInteraction, true);
+  document.removeEventListener('keydown', handleFirstInteraction, true);
+  document.removeEventListener('click', handleFirstInteraction, true);
+}
+
+function handleFirstInteraction(event) {
+  if (event.target.closest && event.target.closest('#music-btn')) return;
+  if (!musicOn) playMusic();
+}
+
+musicBtn.addEventListener('click', () => {
+  removeAutoStart();
+  if (bgMusic.paused) playMusic(); else pauseMusic();
+});
+
+['pointerdown', 'touchstart', 'keydown', 'click'].forEach((type) => {
+  document.addEventListener(type, handleFirstInteraction, true);
+});
+
+bgMusic.addEventListener('play', syncMusicButton);
+bgMusic.addEventListener('pause', syncMusicButton);
+syncMusicButton();
+playMusic();
+
 resizeCanvas();
