@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Party! 🎂🎉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <div class="decorations" aria-hidden="true">
+    <span class="balloon balloon-1">🎈</span>
+    <span class="balloon balloon-2">🎈</span>
+    <span class="balloon balloon-3">🩷</span>
+    <span class="balloon balloon-4">🎈</span>
+    <span class="balloon balloon-5">💜</span>
+    <span class="float-emoji emoji-1">🎂</span>
+    <span class="float-emoji emoji-2">✨</span>
+    <span class="float-emoji emoji-3">🎉</span>
+    <span class="float-emoji emoji-4">🧁</span>
+    <span class="float-emoji emoji-5">🎁</span>
+    <span class="float-emoji emoji-6">✨</span>
+  </div>
+
+  <main class="stage">
+    <section id="screen-question" class="screen active" aria-label="Birthday question">
+      <div class="card question-card">
+        <div class="cake-bounce" aria-hidden="true">🎂</div>
+        <h1 class="title">🎂 HAPPY BIRTHDAY! 🎉</h1>
+        <p class="subtitle">"Birthday toh hai... party de rahe ho kya? 🥳"</p>
+
+        <div class="button-row">
+          <button id="yes-btn" class="btn btn-yes" type="button">YES! 😎</button>
+          <span class="no-slot" id="no-slot">
+            <button id="no-btn" class="btn btn-no" type="button">NO 🙈</button>
+          </span>
+        </div>
+
+        <p id="teaser" class="teaser" aria-live="polite">Soch lo... sahi jawab chuna hai? 😉</p>
+      </div>
+    </section>
+
+    <section id="screen-form" class="screen" aria-label="Party details form" hidden>
+      <div class="card form-card">
+        <div class="party-emoji" aria-hidden="true">🎉🥳🎉</div>
+        <h2 class="title title-form">YAYYYYY! 🎉 Finally Party Mil Rahi Hai!</h2>
+        <p class="subtitle">Bas thoda sa detail bhar do, phir dhamakedaar party! 🎊</p>
+
+        <form id="party-form" class="party-form" novalidate>
+          <div class="field">
+            <label for="party-date">Party kab de rahe ho? 📅</label>
+            <input type="date" id="party-date" name="party-date" required />
+            <span class="field-error" id="date-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="party-time">Kitne baje de rahe ho? ⏰</label>
+            <input type="time" id="party-time" name="party-time" required />
+            <span class="field-error" id="time-error"></span>
+          </div>
+
+          <div class="field">
+            <label for="party-guests">Kitne log invite kar rahe ho? 👥</label>
+            <input type="number" id="party-guests" name="party-guests" min="1" max="9999" step="1" placeholder="e.g. 25" required />
+            <span class="field-error" id="guests-error"></span>
+          </div>
+
+          <button class="btn btn-confirm" type="submit">CONFIRM PARTY 🎊</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="screen-confirm" class="screen" aria-label="Party confirmation" hidden>
+      <div class="card confirm-card">
+        <div class="confirm-badge" aria-hidden="true">🥳</div>
+        <h2 class="title title-confirm">Party Confirmed! 🥳❤️</h2>
+        <p class="subtitle">Yeh to pakka ho gaya! Ab cake aur music ready rakho 🎂🎶</p>
+
+        <div class="details-grid">
+          <div class="detail-box">
+            <span class="detail-icon" aria-hidden="true">📅</span>
+            <span class="detail-label">Party Kab</span>
+            <strong id="display-date" class="detail-value">—</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-icon" aria-hidden="true">⏰</span>
+            <span class="detail-label">Kitne Baje</span>
+            <strong id="display-time" class="detail-value">—</strong>
+          </div>
+          <div class="detail-box">
+            <span class="detail-icon" aria-hidden="true">👥</span>
+            <span class="detail-label">Kitne Log</span>
+            <strong id="display-guests" class="detail-value">—</strong>
+          </div>
+        </div>
+
+        <p class="funny-message">"Ab party cancel mat karna! Hum sab aa rahe hain! 😂"</p>
+
+        <button id="again-btn" class="btn btn-again" type="button">Ek aur party plan karein? 🎈</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
