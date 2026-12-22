@@ -255,14 +255,16 @@ body {
 
 .btn-yes:hover,
 .btn-confirm:hover,
-.btn-again:hover {
+.btn-again:hover,
+.btn-calendar:hover {
   transform: translateY(-4px) scale(1.05);
   filter: brightness(1.05);
 }
 
 .btn-yes:active,
 .btn-confirm:active,
-.btn-again:active {
+.btn-again:active,
+.btn-calendar:active {
   transform: translateY(0) scale(0.97);
 }
 
@@ -376,6 +378,18 @@ body {
   box-shadow: 0 10px 24px rgba(236, 72, 153, 0.28);
   font-size: 1.02rem;
   padding: 13px 28px;
+}
+
+.btn-calendar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 24px;
+  background: linear-gradient(135deg, #ff5fa2, #8b5cf6);
+  box-shadow: 0 12px 28px rgba(139, 92, 246, 0.32);
+  font-size: 1.02rem;
+  padding: 13px 28px;
+  text-decoration: none;
 }
 
 .details-grid {

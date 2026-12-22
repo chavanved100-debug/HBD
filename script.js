@@ -12,6 +12,7 @@ const dateInput = document.getElementById('party-date');
 const timeInput = document.getElementById('party-time');
 const guestsInput = document.getElementById('party-guests');
 const againBtn = document.getElementById('again-btn');
+const calendarBtn = document.getElementById('calendar-btn');
 
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas.getContext('2d');
@@ -19,13 +20,13 @@ const ctx = canvas.getContext('2d');
 const confettiColors = ['#ff5fa2', '#a855f7', '#ec4899', '#8b5cf6', '#ffd3e6', '#fde68a', '#ffffff'];
 
 const teaserLines = [
-  'Soch lo... sahi jawab chuna hai? 😉',
-  'Arre NO kahan gaya? 🏃💨',
-  'Pakad ke dikhao! 😜',
-  'Nahi nahi, yeh button bahut sharmila hai 🙈',
-  'YES dabao, warna yeh bhagta rahega! 🎈',
-  'Haha! Ab toh YES hi bach gaya 😎',
-  'Party toh pakki hai, bas YES chahiye! 🎉'
+  'Vichar kar... barobar uttar nivdlas ka? 😉',
+  'Are "Nahi" kuthe gelay? 🏃💨',
+  'Pakadun dakhav! 😜',
+  'Nahi nahi, he button khup lajalu aahe 🙈',
+  '"Ho!" dab, nahi tar he palat raheyl! 🎈',
+  'Haha! Aata "Ho!" shivay paryaay nahi 😎',
+  'Party tar pakki aahe, phakt "Ho!" havay! 🎉'
 ];
 
 let noEscaped = false;
@@ -286,6 +287,26 @@ function formatTime(value) {
   return `${displayHour}:${minute} ${suffix}`;
 }
 
+function calendarStamp(dateVal, timeVal, extraHours = 0) {
+  const [year, month, day] = dateVal.split('-').map(Number);
+  const [hour, minute] = timeVal.split(':').map(Number);
+  const date = new Date(year, month - 1, day, hour + extraHours, minute, 0);
+  const pad = (num) => String(num).padStart(2, '0');
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}00`;
+}
+
+function buildCalendarUrl(dateVal, timeVal, guestsNum) {
+  const start = calendarStamp(dateVal, timeVal, 0);
+  const end = calendarStamp(dateVal, timeVal, 3);
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: 'Happy Birthday Janhavi 🎂',
+    dates: `${start}/${end}`,
+    details: `Janhavichya birthday party-la ekun ${guestsNum} lok yenar aahot! 🎉`
+  });
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
 yesBtn.addEventListener('click', () => {
   stopNoButton();
   showScreen('form');
@@ -303,21 +324,21 @@ partyForm.addEventListener('submit', (event) => {
   const guestsNum = Number(guestsVal);
 
   if (!dateVal || Number.isNaN(new Date(`${dateVal}T00:00:00`).getTime())) {
-    setFieldError(dateInput, 'date-error', 'Party ki date toh batao! 📅');
+    setFieldError(dateInput, 'date-error', 'Party kadhi denar aahes te tar sang! 📅');
     valid = false;
   } else {
     setFieldError(dateInput, 'date-error', '');
   }
 
   if (!timeVal) {
-    setFieldError(timeInput, 'time-error', 'Kitne baje milna hai? ⏰');
+    setFieldError(timeInput, 'time-error', 'Party kiti vajta aahe te tar sang! ⏰');
     valid = false;
   } else {
     setFieldError(timeInput, 'time-error', '');
   }
 
   if (!guestsVal || !Number.isInteger(guestsNum) || guestsNum < 1 || guestsNum > 9999) {
-    setFieldError(guestsInput, 'guests-error', '1 se 9999 ke beech me logon ki ginti likho! 👥');
+    setFieldError(guestsInput, 'guests-error', '1 te 9999 madhye lokanchi sankhya likh! 👥');
     valid = false;
   } else {
     setFieldError(guestsInput, 'guests-error', '');
@@ -327,7 +348,8 @@ partyForm.addEventListener('submit', (event) => {
 
   document.getElementById('display-date').textContent = formatDate(dateVal);
   document.getElementById('display-time').textContent = formatTime(timeVal);
-  document.getElementById('display-guests').textContent = `${guestsNum} log 🎈`;
+  document.getElementById('display-guests').textContent = `${guestsNum} lok 🎈`;
+  calendarBtn.href = buildCalendarUrl(dateVal, timeVal, guestsNum);
 
   showScreen('confirm');
   celebrate(3600);
@@ -354,6 +376,7 @@ againBtn.addEventListener('click', () => {
   ['date-error', 'time-error', 'guests-error'].forEach((id) => {
     document.getElementById(id).textContent = '';
   });
+  calendarBtn.href = '#';
   resetNoButton();
   showScreen('question');
 });

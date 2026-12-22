@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mr-Latn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy Birthday Party! 🎂🎉</title>
+  <title>🎂 Happy Birthday Janhavi! 🎉</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -24,80 +24,82 @@
   </div>
 
   <main class="stage">
-    <section id="screen-question" class="screen active" aria-label="Birthday question">
+    <section id="screen-question" class="screen active" aria-label="Birthday prashna">
       <div class="card question-card">
         <div class="cake-bounce" aria-hidden="true">🎂</div>
-        <h1 class="title">🎂 HAPPY BIRTHDAY! 🎉</h1>
-        <p class="subtitle">"Birthday toh hai... party de rahe ho kya? 🥳"</p>
+        <h1 class="title">🎂 Happy Birthday Janhavi! 🎉</h1>
+        <p class="subtitle">"Mag kay, aaj tuza birthday aahe... party denar aahes na? 🥳"</p>
 
         <div class="button-row">
-          <button id="yes-btn" class="btn btn-yes" type="button">YES! 😎</button>
+          <button id="yes-btn" class="btn btn-yes" type="button">Ho! 😎</button>
           <span class="no-slot" id="no-slot">
-            <button id="no-btn" class="btn btn-no" type="button">NO 🙈</button>
+            <button id="no-btn" class="btn btn-no" type="button">Nahi 🙈</button>
           </span>
         </div>
 
-        <p id="teaser" class="teaser" aria-live="polite">Soch lo... sahi jawab chuna hai? 😉</p>
+        <p id="teaser" class="teaser" aria-live="polite">Vichar kar... barobar uttar nivdlas ka? 😉</p>
       </div>
     </section>
 
-    <section id="screen-form" class="screen" aria-label="Party details form" hidden>
+    <section id="screen-form" class="screen" aria-label="Party chi maahiti" hidden>
       <div class="card form-card">
         <div class="party-emoji" aria-hidden="true">🎉🥳🎉</div>
-        <h2 class="title title-form">YAYYYYY! 🎉 Finally Party Mil Rahi Hai!</h2>
-        <p class="subtitle">Bas thoda sa detail bhar do, phir dhamakedaar party! 🎊</p>
+        <h2 class="title title-form">Yayyyy! 🎉 Shevti party milnar tar!</h2>
+        <p class="subtitle">Thodasam detail bhar, mag dhamakedaar party! 🎊</p>
 
         <form id="party-form" class="party-form" novalidate>
           <div class="field">
-            <label for="party-date">Party kab de rahe ho? 📅</label>
+            <label for="party-date">Party kadhi denar aahes? 📅</label>
             <input type="date" id="party-date" name="party-date" required />
             <span class="field-error" id="date-error"></span>
           </div>
 
           <div class="field">
-            <label for="party-time">Kitne baje de rahe ho? ⏰</label>
+            <label for="party-time">Party kiti vajta aahe? ⏰</label>
             <input type="time" id="party-time" name="party-time" required />
             <span class="field-error" id="time-error"></span>
           </div>
 
           <div class="field">
-            <label for="party-guests">Kitne log invite kar rahe ho? 👥</label>
-            <input type="number" id="party-guests" name="party-guests" min="1" max="9999" step="1" placeholder="e.g. 25" required />
+            <label for="party-guests">Kiti lokanna invite karnaar aahes? 👥</label>
+            <input type="number" id="party-guests" name="party-guests" min="1" max="9999" step="1" placeholder="udaa. 25" required />
             <span class="field-error" id="guests-error"></span>
           </div>
 
-          <button class="btn btn-confirm" type="submit">CONFIRM PARTY 🎊</button>
+          <button class="btn btn-confirm" type="submit">Party Confirm Kar! 🎊</button>
         </form>
       </div>
     </section>
 
-    <section id="screen-confirm" class="screen" aria-label="Party confirmation" hidden>
+    <section id="screen-confirm" class="screen" aria-label="Party pakki zali" hidden>
       <div class="card confirm-card">
         <div class="confirm-badge" aria-hidden="true">🥳</div>
-        <h2 class="title title-confirm">Party Confirmed! 🥳❤️</h2>
-        <p class="subtitle">Yeh to pakka ho gaya! Ab cake aur music ready rakho 🎂🎶</p>
+        <h2 class="title title-confirm">Party Pakki Zali! 🥳❤️</h2>
+        <p class="subtitle">He tar pakka zalay! Aata cake ani music ready thev 🎂🎶</p>
 
         <div class="details-grid">
           <div class="detail-box">
             <span class="detail-icon" aria-hidden="true">📅</span>
-            <span class="detail-label">Party Kab</span>
+            <span class="detail-label">Party Kadhi</span>
             <strong id="display-date" class="detail-value">—</strong>
           </div>
           <div class="detail-box">
             <span class="detail-icon" aria-hidden="true">⏰</span>
-            <span class="detail-label">Kitne Baje</span>
+            <span class="detail-label">Kiti Vajta</span>
             <strong id="display-time" class="detail-value">—</strong>
           </div>
           <div class="detail-box">
             <span class="detail-icon" aria-hidden="true">👥</span>
-            <span class="detail-label">Kitne Log</span>
+            <span class="detail-label">Kiti Lok</span>
             <strong id="display-guests" class="detail-value">—</strong>
           </div>
         </div>
 
-        <p class="funny-message">"Ab party cancel mat karna! Hum sab aa rahe hain! 😂"</p>
+        <p class="funny-message">"Aata party cancel karu nakos! Aamhi sagle yenar aahot! 😂"</p>
 
-        <button id="again-btn" class="btn btn-again" type="button">Ek aur party plan karein? 🎈</button>
+        <a id="calendar-btn" class="btn btn-calendar" href="#" target="_blank" rel="noopener noreferrer">Calendar madhye Add Kar 📅</a>
+
+        <button id="again-btn" class="btn btn-again" type="button">Aanakhi ek party plan karaychi? 🎈</button>
       </div>
     </section>
   </main>
